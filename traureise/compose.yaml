@@ -3,7 +3,7 @@
 services:
   traureise:
     # Pinned: an upgrade is a commit here. TRAUREISE_IMAGE overrides it, e.g. with a locally built image on a test machine.
-    image: ${TRAUREISE_IMAGE:-ghcr.io/traureise/traureise:0.3.0}
+    image: ${TRAUREISE_IMAGE:-ghcr.io/traureise/traureise:0.4.0}
     container_name: traureise
     restart: unless-stopped
     env_file: .env
