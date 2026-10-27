@@ -3,7 +3,7 @@
 services:
   traureise:
     # Pinned: an upgrade is a commit here. TRAUREISE_IMAGE overrides it, e.g. with a locally built image on a test machine.
-    image: ${TRAUREISE_IMAGE:-ghcr.io/traureise/traureise:0.2.0}
+    image: ${TRAUREISE_IMAGE:-ghcr.io/traureise/traureise:0.3.0}
     container_name: traureise
     restart: unless-stopped
     env_file: .env
@@ -15,13 +15,7 @@ services:
       IMPRINT_URL: https://docs.traureise.de/impressum/
       PRIVACY_URL: https://docs.traureise.de/datenschutz/
       TERMS_URL: https://docs.traureise.de/agb/
-      # Read by the pinned 0.2.0 only, which still shows the files itself. Remove these and the ./legal mount with the
-      # first image that links the pages instead (Traureise ADR 0027).
-      IMPRINT_FILE: /legal/impressum.md
-      PRIVACY_FILE: /legal/datenschutz.md
-      TERMS_FILE: /legal/agb.md
     volumes:
-      - ./legal:/legal:ro
       - ./data/uploads:/data/uploads
     ports:
       - "${PRIVATE_IP:?this server's private address}:${HOST_PORT:-3010}:3000"
